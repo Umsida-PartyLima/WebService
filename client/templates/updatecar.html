@@ -1,0 +1,72 @@
+{% include 'header.html' %}
+<body>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <h1>{{appType}} | Car Project</h1>
+        <h3>
+          Demo:
+          <a href="{{url_for('createcar')}}">Create</a>
+          /
+          <a href="{{url_for('readcar')}}">Read</a>
+          /
+          <a href="{{url_for('updatecar')}}">Update</a>
+          /
+          <a href="{{url_for('deletecar')}}">Delete</a>
+          /
+          <a href="{{url_for('searchcar')}}">Search</a>
+        </h3>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <h4>Car Data Update</h4>
+
+        <form action="{{ url_for('findcar_for_update') }}" method="POST">
+          <label for="carName">Nama Mobil:</label>
+          <input type="text" name="carName" required />
+          <button type="submit">Cari Mobil</button>
+        </form>
+
+        {% if car %}
+        <h3>Edit Mobil:</h3>
+        <form action="{{ url_for('updatecarsave') }}" method="POST">
+          <input type="hidden" name="id" value="{{ car['id'] }}" />
+          <label for="carName">Nama Mobil:</label>
+          <input
+            type="text"
+            name="carName"
+            value="{{ car['carname'] }}"
+            required
+          /><br />
+          <label for="carBrand">Merek Mobil:</label>
+          <input
+            type="text"
+            name="carBrand"
+            value="{{ car['carbrand'] }}"
+            required
+          /><br />
+          <label for="carModel">Model Mobil:</label>
+          <input
+            type="text"
+            name="carModel"
+            value="{{ car['carmodel'] }}"
+            required
+          /><br />
+          <label for="carPrice">Harga Mobil:</label>
+          <input
+            type="text"
+            name="carPrice"
+            value="{{ car['carprice'] }}"
+            required
+          /><br />
+          <button type="submit">Update Mobil</button>
+        </form>
+        {% elif car is not none %}
+        <p>Mobil tidak ditemukan.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</body>
+{% include 'footer.html' %}
